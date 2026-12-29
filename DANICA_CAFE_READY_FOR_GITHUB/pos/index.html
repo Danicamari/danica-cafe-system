@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DANICA Café | POS</title>
+
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="pos.css">
+</head>
+
+<body>
+
+<div class="pos-container">
+
+    <!-- HEADER -->
+    <header class="pos-header">
+        <div class="brand">
+            <h2>DANICA Café</h2>
+            <p>Play • Connect • Unwind</p>
+        </div>
+
+        <div class="header-actions">
+            <span id="cashierName">Cashier</span>
+            <button id="logoutButton" type="button">Log Out</button>
+        </div>
+    </header>
+
+    <!-- MAIN POS -->
+    <main class="pos-main">
+
+        <!-- MENU -->
+        <section class="menu-section">
+            <div class="section-heading">
+                <h2>Menu</h2>
+                <input type="search" id="productSearch" placeholder="Search products...">
+            </div>
+
+            <div class="category-list" id="categoryList">
+                <button class="category-button active" data-category="All" type="button">All</button>
+                <button class="category-button" data-category="Coffee" type="button">Coffee</button>
+                <button class="category-button" data-category="Non-Coffee" type="button">Non-Coffee</button>
+                <button class="category-button" data-category="Food" type="button">Food</button>
+                <button class="category-button" data-category="Others" type="button">Others</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <p class="loading-message">Loading menu...</p>
+            </div>
+        </section>
+
+        <!-- CURRENT TRANSACTION -->
+        <section class="order-section">
+            <div class="current-transaction">
+
+                <div class="transaction-header">
+                    <div>
+                        <h2>CURRENT TRANSACTION</h2>
+                        <p>Order</p>
+                    </div>
+                    <button id="clearOrderButton" type="button">Clear</button>
+                </div>
+
+                <div class="order-count">
+                    <span>Order items</span>
+                    <strong id="totalItems">0</strong>
+                </div>
+
+                <div class="transaction-items" id="transactionItems">
+                    <div class="empty-order">
+                        <div class="empty-order-icon">＋</div>
+                        <h3>Start an order</h3>
+                        <p>Select products from the menu. They will appear here.</p>
+                    </div>
+                </div>
+
+                <div id="orderItemsList" hidden></div>
+
+                <!-- SUMMARY -->
+                <div class="transaction-summary">
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotalAmount">₱0.00</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Tax / service</span>
+                        <strong id="taxAmount">₱0.00</strong>
+                    </div>
+
+                    <div class="summary-row total-row">
+                        <span>Total due</span>
+                        <strong id="totalAmount">₱0.00</strong>
+                    </div>
+
+                    <!-- PAYMENT SETTINGS -->
+                    <div class="payment-settings">
+                        <h3>Payment method</h3>
+
+                        <div class="payment-methods">
+                            <label>
+                                <input type="radio" name="paymentMethod" value="Cash" checked>
+                                Cash
+                            </label>
+
+                            <label>
+                                <input type="radio" name="paymentMethod" value="GCash">
+                                GCash
+                            </label>
+
+                            <label>
+                                <input type="radio" name="paymentMethod" value="Debit/Credit Card">
+                                Debit/Credit Card
+                            </label>
+                        </div>
+
+                        <h3>Receipt paper</h3>
+
+                        <div class="receipt-options">
+                            <label>
+                                <input type="radio" name="receiptSize" value="58mm" checked>
+                                58mm thermal
+                            </label>
+
+                            <label>
+                                <input type="radio" name="receiptSize" value="80mm">
+                                80mm thermal
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="checkoutButton" type="button" disabled>
+                        Charge customer
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="checkout-modal" id="checkoutModal" hidden>
+    <div class="checkout-box">
+
+        <div class="checkout-heading">
+            <div>
+                <p class="payment-brand">DANICA CAFÉ · PAYMENT</p>
+                <h2>Complete transaction</h2>
+            </div>
+            <button id="closeCheckoutButton" type="button">×</button>
+        </div>
+
+        <!-- TOTAL AND CASH RECEIVED -->
+        <div class="payment-top-section">
+
+            <div class="payment-total">
+                <span>Total amount due</span>
+                <strong id="checkoutTotal">₱0.00</strong>
+            </div>
+
+            <div class="cash-section">
+                <label for="cashReceived">CASH RECEIVED</label>
+
+                <input
+                    type="text"
+                    id="cashReceived"
+                    placeholder="₱0.00"
+                    readonly
+                >
+
+                <button type="button" id="exactAmountButton" class="exact-amount">
+                    Exact amount · ₱0.00
+                </button>
+            </div>
+
+        </div>
+
+        <!-- QUICK CASH AND NUMBER PAD -->
+        <div class="payment-input-layout">
+
+            <section class="quick-cash-section">
+                <h3>QUICK CASH</h3>
+
+                <div class="quick-cash-grid">
+                    <button type="button" class="quick-cash-button" data-cash-add="10">
+                        <strong>₱10.00</strong>
+                        <span>Add cash</span>
+                    </button>
+
+                    <button type="button" class="quick-cash-button" data-cash-add="20">
+                        <strong>₱20.00</strong>
+                        <span>Add cash</span>
+                    </button>
+
+                    <button type="button" class="quick-cash-button" data-cash-add="50">
+                        <strong>₱50.00</strong>
+                        <span>Add cash</span>
+                    </button>
+
+                    <button type="button" class="quick-cash-button" data-cash-add="100">
+                        <strong>₱100.00</strong>
+                        <span>Add cash</span>
+                    </button>
+
+                    <button type="button" class="quick-cash-button" data-cash-add="500">
+                        <strong>₱500.00</strong>
+                        <span>Add cash</span>
+                    </button>
+
+                    <button type="button" class="quick-cash-button" data-cash-add="1000">
+                        <strong>₱1,000.00</strong>
+                        <span>Add cash</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="keypad-section">
+                <h3>NUMBER PAD</h3>
+
+                <div class="numeric-keypad">
+                    <button type="button" data-number="1">1</button>
+                    <button type="button" data-number="2">2</button>
+                    <button type="button" data-number="3">3</button>
+
+                    <button type="button" data-number="4">4</button>
+                    <button type="button" data-number="5">5</button>
+                    <button type="button" data-number="6">6</button>
+
+                    <button type="button" data-number="7">7</button>
+                    <button type="button" data-number="8">8</button>
+                    <button type="button" data-number="9">9</button>
+
+                    <button type="button" data-number="decimal">.</button>
+                    <button type="button" data-number="0">0</button>
+                    <button type="button" data-number="backspace">⌫</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- CHANGE -->
+        <div class="change-display">
+            <span>CHANGE</span>
+            <strong id="changeAmount">₱0.00</strong>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="checkout-actions">
+            <button id="cancelPaymentButton" type="button">Back</button>
+
+            <button id="completePaymentButton" type="button">
+                ✓ Confirm Payment
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- PAYMENT SUCCESS AND RECEIPT -->
+<div class="payment-success-modal" id="paymentSuccessModal" hidden>
+    <div class="payment-success-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Payment Successful!</h2>
+        <p>Your transaction has been completed.</p>
+
+        <div class="success-change">
+            <span>CHANGE TO GIVE CUSTOMER</span>
+            <strong id="successChangeAmount">₱0.00</strong>
+        </div>
+
+        <!-- RECEIPT -->
+        <div class="receipt-preview" id="receiptPreview">
+
+            <h3>DANICA CAFÉ</h3>
+            <p>Play • Connect • Unwind</p>
+
+            <hr>
+
+            <div class="receipt-row">
+                <span>Receipt No.</span>
+                <strong id="receiptNumber">-</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Date</span>
+                <strong id="receiptDate">-</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Cashier</span>
+                <strong id="receiptCashier">-</strong>
+            </div>
+
+            <hr>
+
+            <div id="receiptItems" class="receipt-items"></div>
+
+            <hr>
+
+            <div class="receipt-row">
+                <span>Subtotal</span>
+                <strong id="receiptSubtotal">₱0.00</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Tax / service</span>
+                <strong id="receiptTax">₱0.00</strong>
+            </div>
+
+            <div class="receipt-row total">
+                <span>TOTAL</span>
+                <strong id="receiptTotal">₱0.00</strong>
+            </div>
+
+            <hr>
+
+            <div class="receipt-row">
+                <span>Payment method</span>
+                <strong id="receiptPaymentMethod">-</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Cash received</span>
+                <strong id="receiptCashReceived">₱0.00</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Change</span>
+                <strong id="receiptChange">₱0.00</strong>
+            </div>
+
+            <hr>
+
+            <p>Thank you for visiting DANICA Café!</p>
+
+        </div>
+
+        <!-- SUCCESS BUTTONS -->
+        <div class="success-actions">
+            <button id="printReceiptButton" type="button">
+                Print Receipt
+            </button>
+
+            <button id="finishTransactionButton" type="button">
+                Done ✓
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../shared/database.js"></script>
+<script src="../shared/auth.js"></script>
+<script src="../shared/popup.js"></script>
+<script src="pos.js"></script>
+
+</body>
+</html>

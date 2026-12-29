@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DANICA Café | Back Office</title>
+
+    <!-- BACK OFFICE CSS -->
+    <link rel="stylesheet" href="back-office.css">
+
+    <!-- SHARED DANICA POPUP CSS -->
+    <link rel="stylesheet" href="../shared/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>DANICA Café</h2>
+                <p>Play • Connect • Unwind</p>
+            </div>
+
+            <nav>
+                <a href="#" class="active" data-page="dashboard">Dashboard</a>
+                <a href="#" data-page="pos">POS Management</a>
+                <a href="#" data-page="products">Products & Menu</a>
+                <a href="#" data-page="inventory">Inventory</a>
+                <a href="#" data-page="reports">Sales Reports</a>
+                <a href="#" data-page="cashiers">Cashier Management</a>
+                <a href="#" data-page="cutoff">Cash Cut-Off</a>
+                <a href="#" data-page="settings">Settings</a>
+            </nav>
+
+            <button id="logoutButton">Log Out</button>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- DASHBOARD -->
+            <section class="page-section" id="dashboard">
+                <header class="topbar">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Welcome to DANICA Café Management System</p>
+                    </div>
+                    <span class="owner-label">OWNER ACCOUNT</span>
+                </header>
+
+                <section class="summary-cards">
+                    <div class="summary-card">
+                        <p>Today's Sales</p>
+                        <h2>₱0.00</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Today's Orders</p>
+                        <h2>0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Products</p>
+                        <h2>0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Low Stock Items</p>
+                        <h2>0</h2>
+                    </div>
+                </section>
+
+                <section class="dashboard-panel">
+                    <h2>Recent Transactions</h2>
+                    <p>No transactions available yet.</p>
+                </section>
+            </section>
+
+            <!-- POS MANAGEMENT -->
+            <section class="page-section" id="pos" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>POS Management</h1>
+                        <p>Monitor cashier transactions and POS activity.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <h2>POS Transactions</h2>
+                    <p>POS transaction records will appear here.</p>
+                </section>
+            </section>
+
+            <!-- PRODUCTS & MENU -->
+            <section class="page-section" id="products" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>Products & Menu</h1>
+                        <p>Manage café products, drinks, and prices.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <div class="product-header">
+                        <div>
+                            <h2>Product List</h2>
+                            <p>Manage all available café products.</p>
+                        </div>
+
+                        <button type="button" id="addProductButton">
+                            + Add Product
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Picture</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productTableBody">
+                                <tr>
+                                    <td colspan="6">Loading products...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ADD / EDIT PRODUCT MODAL -->
+            <div id="productModal" class="modal" hidden>
+                <div class="modal-content">
+
+                    <h2>Add New Product</h2>
+                    <p>Enter the product information below.</p>
+
+                    <form id="productForm">
+
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName"
+                            placeholder="Enter product name" required>
+
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Coffee">Coffee</option>
+                            <option value="Non-Coffee">Non-Coffee</option>
+                            <option value="Food">Food</option>
+                            <option value="Others">Others</option>
+                        </select>
+
+                        <label for="productPrice">Price (₱)</label>
+                        <input type="number" id="productPrice"
+                            placeholder="0.00" min="0" step="0.01" required>
+
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription"
+                            placeholder="Enter product description"
+                            rows="3"></textarea>
+
+                        <!-- PRODUCT IMAGE -->
+                        <div class="image-upload-section">
+                            <h3>Product Picture</h3>
+                            <p>Upload a picture or paste an image link.</p>
+
+                            <label for="productImage">Upload from Device</label>
+                            <input type="file" id="productImage" accept="image/*">
+
+                            <label for="productImageUrl">Or Paste Image URL</label>
+                            <input type="url" id="productImageUrl"
+                                placeholder="https://example.com/image.jpg">
+
+                            <div class="image-preview-container">
+                                <img id="productImagePreview"
+                                    src="" alt="Product preview" hidden>
+
+                                <p id="imagePreviewMessage">
+                                    No picture selected.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="submit" id="saveProductButton">
+                                Save Product
+                            </button>
+
+                            <button type="button" id="cancelProductButton">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- INVENTORY -->
+            <section class="page-section" id="inventory" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>Inventory</h1>
+                        <p>Monitor ingredients and stock levels.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <h2>Inventory List</h2>
+                    <p>Your inventory records will appear here.</p>
+                </section>
+            </section>
+
+            <!-- SALES REPORTS -->
+            <section class="page-section" id="reports" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>Sales Reports</h1>
+                        <p>Review daily, weekly, and monthly sales.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <h2>Sales Summary</h2>
+                    <p>Your sales reports will appear here.</p>
+                </section>
+            </section>
+
+            <!-- CASHIER MANAGEMENT -->
+            <section class="page-section" id="cashiers" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>Cashier Management</h1>
+                        <p>Manage cashier accounts and shifts.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <h2>Cashier List</h2>
+                    <p>Your cashier records will appear here.</p>
+                </section>
+            </section>
+
+            <!-- CASH CUT-OFF -->
+            <section class="page-section" id="cutoff" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>Cash Cut-Off</h1>
+                        <p>Review cashier cash counts and shift balances.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <h2>Cash Cut-Off Records</h2>
+                    <p>Your cash cut-off records will appear here.</p>
+                </section>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page-section" id="settings" hidden>
+                <header class="topbar">
+                    <div>
+                        <h1>Settings</h1>
+                        <p>Manage your café system settings.</p>
+                    </div>
+                </header>
+
+                <section class="dashboard-panel">
+                    <h2>System Settings</h2>
+                    <p>Your system settings will appear here.</p>
+                </section>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../shared/database.js"></script>
+    <script src="../shared/auth.js"></script>
+
+    <!-- DANICA POPUP SYSTEM -->
+    <script src="../shared/popup.js"></script>
+
+    <!-- BACK OFFICE JAVASCRIPT -->
+    <script src="back-office.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DANICA Café | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="login-container">
+        <section class="login-card">
+            <h1>DANICA Café</h1>
+            <p class="tagline">Play • Connect • Unwind</p>
+
+            <h2>Welcome Back!</h2>
+            <p>Sign in to your account</p>
+
+            <form id="loginForm">
+                <label for="username">Email Address</label>
+                <input
+                    id="username"
+                    type="email"
+                    placeholder="Enter email address"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <label for="role">Account Type</label>
+                <select id="role" required>
+                    <option value="">Select account type</option>
+                    <option value="cashier">Cashier</option>
+                    <option value="owner">Owner</option>
+                </select>
+
+                <button type="submit">LOGIN</button>
+
+                <p id="loginMessage" role="alert"></p>
+            </form>
+
+            <footer>DANICA Café Management System</footer>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../shared/database.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
